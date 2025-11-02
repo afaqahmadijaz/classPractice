@@ -88,23 +88,72 @@ public class Main {
 //      return (n * fact(n-1));
 //  }
 
-        //Palindrome
-        // "", "A"
-        //p(n) = p(0) == p(n) & p(n-2)
+//        //Palindrome
+//        // "", "A"
+//        //p(n) = p(0) == p(n) & p(n-2)
+//
+//        String s = "AfA";
+//
+//        System.out.print(isPalindrome(s));
+//
+//    }
+//
+//    public static boolean isPalindrome(String s) {
+//        if (s == null) {
+//            return true;
+//        }
+//        if (s.length() == 1) {
+//            return true;
+//        }
+//        return (s.charAt(0)) == s.charAt(s.length() - 1) && (isPalindrome(s.substring(1, s.length() - 1)));
+//    }
 
-        String s = "AfA";
+//        N
+//        N/2 N/2
+//        MERGE
+//        Sort(N) = Sort(N/2),Sort(N/2) + MERGE
 
-        System.out.print(isPalindrome(s));
+//        int[] array = {1,3,2,56,34,23,56,68,8,56,23,24,45,65,765,424,5426465,7642,3456452,745,62,};
+//
+//        mergeSort(array,0,array.length-1);
+//    }
+//    public static void mergeSort(int[] array, int l, int r) {
+//
+//        if(l>=r){
+//            return;
+//        }
+//        int mid = l + (r-l)/2;
+//        mergeSort(array,l,mid);
+//        mergeSort(array,mid+1,r);
+//        mergeArray(array,l,mid,r);
+//    }
+//
+//    public static void mergeArray(int[] array, int l, int mid, int r){
+//
+//        int n1 = mid - l +1;
+//        int n2 = r - mid;
+//
+//        int[] arr1 = new int[n1];
+//        int[] arr2 = new int[n2];
+//
+//        for(int i = 0; i < n1; i++){
+//            arr1[i] = arr1[mid];
+//        }
+//    }
+
+        int number = 3467;
+
+        System.out.println(SumNumber(number));
 
     }
 
-    public static boolean isPalindrome(String s){
-        if(s == null){
-            return true;
+    public static int SumNumber(int number){
+        if(number == 0) {
+            return 0;
         }
-        if(s.length()==1){
-            return true;
+        else {
+            return number % 10 + SumNumber(number / 10);
         }
-        return (s.charAt(0)) == s.charAt(s.length()-1) && (isPalindrome(s.substring(1,s.length()-1)));
     }
+
 }
